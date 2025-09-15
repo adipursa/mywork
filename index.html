@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPT 대화 목록 - GPT Conversation List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GPT 대화 목록</h1>
+            <p>GPT와의 대화 기록을 관리하세요</p>
+        </header>
+
+        <div class="controls">
+            <button id="add-conversation" class="btn btn-primary">새 대화 추가</button>
+            <button id="clear-all" class="btn btn-danger">모든 대화 삭제</button>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="대화 제목이나 내용으로 검색...">
+        </div>
+
+        <div id="conversation-list" class="conversation-list">
+            <!-- Conversations will be dynamically loaded here -->
+        </div>
+
+        <div id="no-conversations" class="no-conversations" style="display: none;">
+            <p>아직 저장된 대화가 없습니다.</p>
+            <p>새 대화를 추가해보세요!</p>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing conversations -->
+    <div id="conversation-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">새 대화 추가</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="conversation-form">
+                    <div class="form-group">
+                        <label for="conversation-title">대화 제목:</label>
+                        <input type="text" id="conversation-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="conversation-content">대화 내용:</label>
+                        <textarea id="conversation-content" rows="10" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="conversation-date">날짜:</label>
+                        <input type="datetime-local" id="conversation-date" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">저장</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-btn">취소</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
